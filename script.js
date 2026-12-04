@@ -1,455 +1,427 @@
 
-// ======================================
-// RESTAURANT MANAGEMENT SYSTEM
-// COMPLETE JAVASCRIPT
-// ======================================
+const $ = id => document.getElementById(id);
 
+const defaultData = {
+    foods: [
+        { name: "Burger", price: 120 },
+        { name: "Pizza", price: 180 },
+        { name: "Pasta", price: 150 }
+    ],
+    tables: Array.from({ length: 8 }, (_, i) => ({
+        id: i + 1,
+        status: [2, 5, 7].includes(i + 1) ? "Occupied" : "Available"
+    })),
+    orders: [],
+    inventory: [
+        { name: "Tomatoes", quantity: 20 },
+        { name: "Cheese", quantity: 4 },
+        { name: "Chicken", quantity: 15 },
+        { name: "Flour", quantity: 3 },
+        { name: "Potatoes", quantity: 30 }
+    ],
+    nextOrderId: 1
+};
 
-// ======================================
-// 1. MENU MANAGEMENT
-// ======================================
-
-let foods = [
-    { name: "Burger", price: 120 },
-    { name: "Pizza", price: 180 },
-    { name: "Pasta", price: 150 }
-];
-
-function displayFoods() {
-    const foodList = document.getElementById("foodList");
-    foodList.innerHTML = "";
-
-    foods.forEach((food, index) => {
-        foodList.innerHTML += `
-            <tr>
-                <td>${food.name}</td>
-                <td>${food.price}</td>
-                <td>
-                    <button onclick="deleteFood(${index})">Delete</button>
-                </td>
-            </tr>
-        `;
-    });
+function loadData() {
+    try {
+        const saved = localStorage.getItem("rmsData");
+        return saved ? JSON.parse(saved) : structuredClone(defaultData);
+    } catch {
+        return structuredClone(defaultData);
+    }
 }
 
-function addFood() {
-    const name = document.getElementById("foodName").value.trim();
-    const price = Number(document.getElementById("foodPrice").value);
+let data = loadData();
 
-    if (name === "" || price <= 0) {
-        alert("Please enter a valid food name and price.");
+const foods = data.foods;
+const tables = data.tables;
+const orders = data.orders;
+const inventory = data.inventory;
+
+function saveData() {
+    data.nextOrderId = nextOrderId;
+    localStorage.setItem("rmsData", JSON.stringify(data));
+}
+
+let nextOrderId = data.nextOrderId || 1;
+
+function money(amount) {
+    return Number(amount).toLocaleString("en-EG") + " EGP";
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[char]));
+}
+
+function emptyRow(message, columns) {
+    return `<tr><td class="empty" colspan="${columns}">${message}</td></tr>`;
+}
+
+// NAVIGATION
+function showSection(id) {
+    document.querySelectorAll(".page-section").forEach(section => {
+        section.classList.toggle("active", section.id === id);
+    });
+
+    document.querySelectorAll(".nav-link").forEach(link => {
+        link.classList.toggle("active", link.dataset.section === id);
+    });
+
+    const link = document.querySelector(
+        `.nav-link[data-section="${id}"]`
+    );
+
+    $("pageTitle").textContent = link
+        ? link.querySelector("span").textContent
+        : "Dashboard";
+}
+
+document.querySelectorAll(".nav-link").forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
+        const id = link.dataset.section;
+        showSection(id);
+        history.replaceState(null, "", `#${id}`);
+    });
+});
+
+// MENU
+function displayFoods() {
+    $("foodList").innerHTML = foods.length
+        ? foods.map((food, i) => `
+            <tr>
+                <td>${escapeHTML(food.name)}</td>
+                <td>${money(food.price)}</td>
+                <td><button class="btn danger small" onclick="deleteFood(${i})">Delete</button></td>
+            </tr>
+        `).join("")
+        : emptyRow("No menu items added yet.", 3);
+
+    $("menuCount").textContent = `${foods.length} items`;
+    displayOrderOptions();
+}
+
+$("foodForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = $("foodName").value.trim();
+    const price = Number($("foodPrice").value);
+
+    if (!name || !Number.isFinite(price) || price <= 0) {
+        alert("Enter a valid food name and price.");
+        return;
+    }
+
+    if (foods.some(f => f.name.toLowerCase() === name.toLowerCase())) {
+        alert("This food item already exists.");
         return;
     }
 
     foods.push({ name, price });
-
-    document.getElementById("foodName").value = "";
-    document.getElementById("foodPrice").value = "";
-
-    displayFoods();
-    displayOrderOptions();
-    displayReports();
-}
+    $("foodForm").reset();
+    saveData();
+    renderAll();
+});
 
 function deleteFood(index) {
-    foods.splice(index, 1);
+    if (!foods[index]) return;
+    if (!confirm(`Delete ${foods[index].name}?`)) return;
 
-    displayFoods();
-    displayOrderOptions();
-    displayReports();
+    foods.splice(index, 1);
+    saveData();
+    renderAll();
 }
 
-
-// ======================================
-// 2. TABLE MANAGEMENT
-// ======================================
-
-let tables = [
-    { id: 1, status: "Available" },
-    { id: 2, status: "Occupied" },
-    { id: 3, status: "Available" },
-    { id: 4, status: "Available" },
-    { id: 5, status: "Occupied" },
-    { id: 6, status: "Available" },
-    { id: 7, status: "Occupied" },
-    { id: 8, status: "Available" }
-];
-
+// TABLES
 function displayTables() {
-    const container = document.getElementById("tablesContainer");
-    container.innerHTML = "";
-
-    tables.forEach((table, index) => {
-        const color = table.status === "Available"
-            ? "#27ae60"
-            : "#e74c3c";
-
-        container.innerHTML += `
-            <div class="table-card">
-                <h3>Table ${table.id}</h3>
-                <p style="color:${color}">
-                    ${table.status}
-                </p>
-                <button onclick="changeTableStatus(${index})">
-                    Change Status
-                </button>
-            </div>
-        `;
-    });
+    $("tablesContainer").innerHTML = tables.map((table, index) => `
+        <div class="table-card">
+            <h3>Table ${table.id}</h3>
+            <p class="${table.status === "Available" ? "available" : "occupied"}">
+                ${table.status}
+            </p>
+            <button class="btn secondary" onclick="changeTableStatus(${index})">
+                Change Status
+            </button>
+        </div>
+    `).join("");
 }
 
 function changeTableStatus(index) {
-    tables[index].status =
-        tables[index].status === "Available"
-            ? "Occupied"
-            : "Available";
+    const table = tables[index];
+    if (!table) return;
 
-    displayTables();
-    displayOrderOptions();
-    displayReports();
+    if (table.status === "Occupied" &&
+        orders.some(o => o.table === table.id && o.status === "Pending")) {
+        alert("This table has a pending order. Complete its payment first.");
+        return;
+    }
+
+    table.status = table.status === "Available" ? "Occupied" : "Available";
+    saveData();
+    renderAll();
 }
 
-
-// ======================================
-// 3. ORDER MANAGEMENT
-// ======================================
-
-let orders = [];
-let nextOrderId = 1;
-
+// ORDER OPTIONS
 function displayOrderOptions() {
-    const tableSelect = document.getElementById("orderTable");
-    const foodSelect = document.getElementById("orderFood");
+    const tableSelect = $("orderTable");
+    const foodSelect = $("orderFood");
 
-    const selectedTable = tableSelect.value;
-    const selectedFood = foodSelect.value;
+    const previousTable = tableSelect.value;
+    const previousFood = foodSelect.value;
 
-    tableSelect.innerHTML =
-        '<option value="">Select Table</option>';
+    tableSelect.innerHTML = '<option value="">Select available table</option>';
 
-    tables.forEach(table => {
-        if (table.status === "Available") {
-            tableSelect.innerHTML += `
-                <option value="${table.id}">
-                    Table ${table.id}
-                </option>
-            `;
-        }
+    tables.filter(t => t.status === "Available").forEach(table => {
+        tableSelect.innerHTML += `
+            <option value="${table.id}">Table ${table.id}</option>
+        `;
     });
 
-    foodSelect.innerHTML =
-        '<option value="">Select Food</option>';
+    foodSelect.innerHTML = '<option value="">Select food item</option>';
 
     foods.forEach(food => {
         foodSelect.innerHTML += `
-            <option value="${food.name}">
-                ${food.name} - ${food.price}
+            <option value="${escapeHTML(food.name)}">
+                ${escapeHTML(food.name)} - ${money(food.price)}
             </option>
         `;
     });
 
-    if ([...tableSelect.options].some(option =>
-        option.value === selectedTable
-    )) {
-        tableSelect.value = selectedTable;
-    }
-
-    if ([...foodSelect.options].some(option =>
-        option.value === selectedFood
-    )) {
-        foodSelect.value = selectedFood;
-    }
+    tableSelect.value = previousTable;
+    foodSelect.value = previousFood;
 }
 
-function addOrder() {
-    const tableId = Number(
-        document.getElementById("orderTable").value
-    );
+// ORDERS
+$("orderForm").addEventListener("submit", event => {
+    event.preventDefault();
 
-    const foodName =
-        document.getElementById("orderFood").value;
+    const tableId = Number($("orderTable").value);
+    const foodName = $("orderFood").value;
+    const quantity = Number($("orderQuantity").value);
 
-    const quantity = Number(
-        document.getElementById("orderQuantity").value
-    );
+    const table = tables.find(t => t.id === tableId);
+    const food = foods.find(f => f.name === foodName);
 
-    const food = foods.find(item => item.name === foodName);
-
-    const tableIndex = tables.findIndex(
-        table => table.id === tableId
-    );
-
-    if (!tableId || !food || quantity <= 0 ||
-        tableIndex === -1 ||
-        tables[tableIndex].status !== "Available") {
-        alert("Please select an available table, food and valid quantity.");
+    if (!table || table.status !== "Available" || !food ||
+        !Number.isInteger(quantity) || quantity < 1) {
+        alert("Please select an available table, food item and valid quantity.");
         return;
     }
-
-    const total = food.price * quantity;
 
     orders.push({
         id: nextOrderId++,
         table: tableId,
         food: foodName,
-        quantity: quantity,
-        total: total,
+        quantity,
+        total: food.price * quantity,
         status: "Pending"
     });
 
-    tables[tableIndex].status = "Occupied";
+    table.status = "Occupied";
+    $("orderForm").reset();
+    $("orderQuantity").value = 1;
 
-    document.getElementById("orderQuantity").value = 1;
-
-    displayTables();
-    displayOrderOptions();
-    displayOrders();
-    displayBills();
-    displayReports();
-}
+    saveData();
+    renderAll();
+    alert("Order created successfully!");
+});
 
 function displayOrders() {
-    const orderList = document.getElementById("orderList");
-    orderList.innerHTML = "";
-
-    orders.forEach(order => {
-        orderList.innerHTML += `
+    $("orderList").innerHTML = orders.length
+        ? orders.map(order => `
             <tr>
-                <td>${order.id}</td>
-                <td>${order.table}</td>
-                <td>${order.food}</td>
+                <td>#${order.id}</td>
+                <td>Table ${order.table}</td>
+                <td>${escapeHTML(order.food)}</td>
                 <td>${order.quantity}</td>
-                <td>${order.total}</td>
-                <td>${order.status}</td>
+                <td>${money(order.total)}</td>
+                <td><span class="tag ${order.status.toLowerCase()}">${order.status}</span></td>
             </tr>
-        `;
-    });
+        `).join("")
+        : emptyRow("No orders have been created yet.", 6);
+
+    $("dashboardRecentOrders").innerHTML = orders.length
+        ? [...orders].slice(-5).reverse().map(order => `
+            <tr>
+                <td>#${order.id}</td>
+                <td>Table ${order.table}</td>
+                <td>${escapeHTML(order.food)}</td>
+                <td>${money(order.total)}</td>
+                <td><span class="tag ${order.status.toLowerCase()}">${order.status}</span></td>
+            </tr>
+        `).join("")
+        : emptyRow("No recent orders.", 5);
 }
 
-
-// ======================================
-// 4. BILLING & PAYMENTS
-// ======================================
-
+// BILLING
 function displayBills() {
-    const billingList = document.getElementById("billingList");
-    billingList.innerHTML = "";
-
-    orders.forEach((order, index) => {
-        billingList.innerHTML += `
+    $("billingList").innerHTML = orders.length
+        ? orders.map((order, index) => `
             <tr>
-                <td>${order.id}</td>
-                <td>${order.table}</td>
-                <td>${order.total}</td>
-                <td>${order.status}</td>
+                <td>#${order.id}</td>
+                <td>Table ${order.table}</td>
+                <td>${money(order.total)}</td>
+                <td><span class="tag ${order.status.toLowerCase()}">${order.status}</span></td>
                 <td>
-                    ${
-                        order.status === "Pending"
-                        ? `<button onclick="payOrder(${index})">
-                               Pay Now
-                           </button>`
-                        : "Paid"
-                    }
+                    ${order.status === "Pending"
+                        ? `<button class="btn primary small" onclick="payOrder(${index})">Pay Now</button>`
+                        : "Paid"}
                 </td>
             </tr>
-        `;
-    });
+        `).join("")
+        : emptyRow("There are no bills yet.", 5);
 }
 
 function payOrder(index) {
     const order = orders[index];
+    if (!order || order.status === "Paid") return;
 
-    if (!order || order.status === "Paid") {
+    if (!confirm(`Confirm payment of ${money(order.total)} for Order #${order.id}?`)) {
         return;
     }
 
     order.status = "Paid";
 
-    const table = tables.find(
-        item => item.id === order.table
+    const anotherPendingOrder = orders.some(
+        o => o.table === order.table && o.status === "Pending"
     );
 
-    if (table) {
-        table.status = "Available";
+    if (!anotherPendingOrder) {
+        const table = tables.find(t => t.id === order.table);
+        if (table) table.status = "Available";
     }
 
-    displayOrders();
-    displayBills();
-    displayTables();
-    displayOrderOptions();
-    displayReports();
+    saveData();
+    renderAll();
+    alert("Payment recorded successfully!");
 }
 
-
-// ======================================
-// 5. INVENTORY MANAGEMENT
-// ======================================
-
-let inventory = [
-    { name: "Tomatoes", quantity: 20 },
-    { name: "Cheese", quantity: 4 },
-    { name: "Chicken", quantity: 15 },
-    { name: "Flour", quantity: 3 },
-    { name: "Potatoes", quantity: 30 }
-];
-
+// INVENTORY
 function displayInventory() {
-    const inventoryList =
-        document.getElementById("inventoryList");
+    $("inventoryList").innerHTML = inventory.length
+        ? inventory.map((item, index) => {
+            const low = item.quantity <= 5;
 
-    inventoryList.innerHTML = "";
-
-    inventory.forEach((item, index) => {
-        const status = item.quantity <= 5
-            ? "🔴 Low Stock"
-            : "🟢 Available";
-
-        inventoryList.innerHTML += `
-            <tr>
-                <td>${item.name}</td>
-                <td>${item.quantity}</td>
-                <td>${status}</td>
-                <td>
-                    <button onclick="restockItem(${index})">
-                        Restock +5
-                    </button>
-
-                    <button onclick="deleteInventoryItem(${index})">
-                        Delete
-                    </button>
-                </td>
-            </tr>
-        `;
-    });
+            return `
+                <tr>
+                    <td>${escapeHTML(item.name)}</td>
+                    <td>${item.quantity}</td>
+                    <td>
+                        <span class="tag ${low ? "pending" : "paid"}">
+                            ${low ? "Low Stock" : "Available"}
+                        </span>
+                    </td>
+                    <td>
+                        <button class="btn secondary small" onclick="restockItem(${index})">Restock +5</button>
+                        <button class="btn danger small" onclick="deleteInventoryItem(${index})">Delete</button>
+                    </td>
+                </tr>
+            `;
+        }).join("")
+        : emptyRow("No inventory items added yet.", 4);
 }
 
-function addInventoryItem() {
-    const name =
-        document.getElementById("itemName").value.trim();
+$("inventoryForm").addEventListener("submit", event => {
+    event.preventDefault();
 
-    const quantity = Number(
-        document.getElementById("itemQuantity").value
-    );
+    const name = $("itemName").value.trim();
+    const quantityInput = $("itemQuantity").value;
+    const quantity = Number(quantityInput);
 
-    if (name === "" ||
-        document.getElementById("itemQuantity").value === "" ||
-        quantity < 0) {
-        alert("Please enter a valid ingredient and quantity.");
+    if (!name || quantityInput === "" ||
+        !Number.isInteger(quantity) || quantity < 0) {
+        alert("Enter a valid ingredient name and quantity.");
+        return;
+    }
+
+    if (inventory.some(item => item.name.toLowerCase() === name.toLowerCase())) {
+        alert("This ingredient already exists.");
         return;
     }
 
     inventory.push({ name, quantity });
+    $("inventoryForm").reset();
 
-    document.getElementById("itemName").value = "";
-    document.getElementById("itemQuantity").value = "";
-
-    displayInventory();
-    displayReports();
-}
+    saveData();
+    renderAll();
+});
 
 function restockItem(index) {
+    if (!inventory[index]) return;
     inventory[index].quantity += 5;
-
-    displayInventory();
-    displayReports();
+    saveData();
+    renderAll();
 }
 
 function deleteInventoryItem(index) {
-    inventory.splice(index, 1);
+    if (!inventory[index]) return;
+    if (!confirm(`Delete ${inventory[index].name}?`)) return;
 
+    inventory.splice(index, 1);
+    saveData();
+    renderAll();
+}
+
+// REPORTS
+function displayReports() {
+    const revenue = orders
+        .filter(o => o.status === "Paid")
+        .reduce((sum, o) => sum + o.total, 0);
+
+    const available = tables.filter(t => t.status === "Available").length;
+    const occupied = tables.filter(t => t.status === "Occupied").length;
+    const lowStock = inventory.filter(i => i.quantity <= 5).length;
+
+    $("dashboardOrders").textContent = orders.length;
+    $("dashboardRevenue").textContent = money(revenue);
+    $("dashboardAvailable").textContent = available;
+    $("dashboardLowStock").textContent = lowStock;
+
+    $("reportRevenue").textContent = money(revenue);
+    $("reportOrders").textContent = orders.length;
+    $("reportAvailable").textContent = available;
+    $("reportOccupied").textContent = occupied;
+    $("reportLowStock").textContent = lowStock;
+
+    const sales = {};
+
+    orders.forEach(order => {
+        sales[order.food] = (sales[order.food] || 0) + order.quantity;
+    });
+
+    const sorted = Object.entries(sales).sort((a, b) => b[1] - a[1]);
+
+    $("bestSellingList").innerHTML = sorted.length
+        ? sorted.map(([name, quantity]) => `
+            <tr><td>${escapeHTML(name)}</td><td>${quantity}</td></tr>
+        `).join("")
+        : emptyRow("No sales data available yet.", 2);
+}
+
+$("refreshReports").addEventListener("click", displayReports);
+
+// RENDER EVERYTHING
+function renderAll() {
+    displayFoods();
+    displayTables();
+    displayOrders();
+    displayBills();
     displayInventory();
     displayReports();
 }
 
+renderAll();
 
-// ======================================
-// 6. REPORTS & ANALYTICS
-// ======================================
-
-function displayReports() {
-
-    // Calculate restaurant statistics
-
-    const revenue = orders
-        .filter(order => order.status === "Paid")
-        .reduce((total, order) => total + order.total, 0);
-
-    const totalOrders = orders.length;
-
-    const availableTables = tables.filter(
-        table => table.status === "Available"
-    ).length;
-
-    const occupiedTables = tables.filter(
-        table => table.status === "Occupied"
-    ).length;
-
-    const lowStockItems = inventory.filter(
-        item => item.quantity <= 5
-    ).length;
-
-
-    // Update Reports section
-
-    document.getElementById("reportRevenue").textContent = revenue;
-    document.getElementById("reportOrders").textContent = totalOrders;
-    document.getElementById("reportAvailable").textContent = availableTables;
-    document.getElementById("reportOccupied").textContent = occupiedTables;
-    document.getElementById("reportLowStock").textContent = lowStockItems;
-
-
-    // Update Dashboard cards
-
-    document.getElementById("dashboardRevenue").textContent = revenue;
-    document.getElementById("dashboardOrders").textContent = totalOrders;
-    document.getElementById("dashboardAvailable").textContent = availableTables;
-    document.getElementById("dashboardLowStock").textContent = lowStockItems;
-
-
-    // Calculate best-selling food
-
-    const foodSales = {};
-
-    orders.forEach(order => {
-        foodSales[order.food] =
-            (foodSales[order.food] || 0) + order.quantity;
-    });
-
-    const bestSellingList =
-        document.getElementById("bestSellingList");
-
-    bestSellingList.innerHTML = "";
-
-    const sortedFoods = Object.entries(foodSales)
-        .sort((a, b) => b[1] - a[1]);
-
-    if (sortedFoods.length === 0) {
-        bestSellingList.innerHTML = `
-            <tr>
-                <td colspan="2">No sales yet</td>
-            </tr>
-        `;
-    } else {
-        sortedFoods.forEach(([food, quantity]) => {
-            bestSellingList.innerHTML += `
-                <tr>
-                    <td>${food}</td>
-                    <td>${quantity}</td>
-                </tr>
-            `;
-        });
-    }
+const initialSection = location.hash.slice(1);
+if (document.getElementById(initialSection)?.classList.contains("page-section")) {
+    showSection(initialSection);
+} else {
+    showSection("dashboard");
 }
-
-
-// ======================================
-// 7. START THE SYSTEM
-// ======================================
-
-displayFoods();
-displayTables();
-displayOrderOptions();
-displayOrders();
-displayBills();
-displayInventory();
-displayReports();
