@@ -1,0 +1,514 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Fork | Restaurant Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        
+<div class="brand">
+    <div class="brand-logo">
+
+        <svg class="golden-emblem" viewBox="0 0 200 200"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <circle cx="100" cy="100" r="88"
+                    fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+
+            <circle cx="100" cy="100" r="78"
+                    fill="none" stroke="#D4AF37" stroke-width="1"/>
+
+            <circle cx="100" cy="48" r="5" fill="#D4AF37"/>
+
+            <path d="M53 119 C58 82 78 62 100 62 C122 62 142 82 147 119"
+                  fill="none" stroke="#D4AF37" stroke-width="4"
+                  stroke-linecap="round"/>
+
+            <path d="M47 121 H153"
+                  stroke="#D4AF37" stroke-width="4"
+                  stroke-linecap="round"/>
+
+            <path d="M76 139 L62 163 M124 139 L138 163"
+                  stroke="#D4AF37" stroke-width="3"
+                  stroke-linecap="round"/>
+
+            <path d="M55 137 L69 145 M60 131 L74 139 M66 127 L80 135"
+                  stroke="#D4AF37" stroke-width="2"
+                  stroke-linecap="round"/>
+
+            <path d="M118 128 C105 112 124 105 133 116
+                     C139 124 133 134 124 139"
+                  fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+
+        </svg>
+
+        <h2 class="logo-name">GOLDEN FORK</h2>
+        <p class="logo-subtitle">FINE DINING</p>
+        <div class="logo-line"></div>
+
+    </div>
+</div>
+
+
+        <p class="nav-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#dashboard" class="active">
+                <span>⌂</span> Dashboard
+            </a>
+
+            <a href="#menu">
+                <span>♨</span> Menu Management
+            </a>
+
+            <a href="#tables">
+                <span>▦</span> Table Management
+            </a>
+
+            <a href="#orders">
+                <span>🛒</span> Order Management
+            </a>
+
+            <a href="#billing">
+                <span>＄</span> Billing & Payments
+            </a>
+
+            <a href="#inventory">
+                <span>▣</span> Inventory
+            </a>
+
+            <a href="#reports">
+                <span>▥</span> Reports & Analytics
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="online-dot"></span>
+            System Online
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <div>
+                <span class="topbar-label">GOLDEN FORK MANAGEMENT</span>
+            </div>
+
+            <div class="admin-profile">
+                <span class="admin-avatar">A</span>
+                <span>Admin</span>
+                <span class="dropdown-arrow">⌄</span>
+            </div>
+        </div>
+
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="hero-label">RESTAURANT MANAGEMENT SYSTEM</span>
+                    <h1>Welcome Back, <span>Admin!</span></h1>
+                    <p>Manage your restaurant efficiently and professionally.</p>
+                    <div class="gold-line"></div>
+                </div>
+
+                <div class="hero-decoration">✦</div>
+            </div>
+
+
+            <!-- DASHBOARD STATISTICS -->
+            <div class="cards">
+
+                <div class="card">
+                    <div class="card-icon">♨</div>
+                    <div class="card-info">
+                        <h3>Total Orders</h3>
+                        <h2 id="dashboardOrders">0</h2>
+                        <p>All restaurant orders</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">$</div>
+                    <div class="card-info">
+                        <h3>Total Revenue</h3>
+                        <h2 id="dashboardRevenue">0</h2>
+                        <p>From paid orders</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">▦</div>
+                    <div class="card-info">
+                        <h3>Available Tables</h3>
+                        <h2 id="dashboardAvailable">0</h2>
+                        <p>Ready for customers</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">▣</div>
+                    <div class="card-info">
+                        <h3>Low Stock Items</h3>
+                        <h2 id="dashboardLowStock">0</h2>
+                        <p>Need restocking</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD INTRODUCTION -->
+            <div class="dashboard-panel">
+                <div>
+                    <h2>Welcome to Golden Fork</h2>
+                    <p>
+                        Your central place to manage restaurant operations,
+                        customer orders, tables, payments, and inventory.
+                    </p>
+                </div>
+
+                <div class="dashboard-symbol">✦</div>
+            </div>
+
+        </section>
+
+
+        <!-- MENU MANAGEMENT -->
+        <section class="content-section" id="menu">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">RESTAURANT OPERATIONS</span>
+                    <h2>Menu Management</h2>
+                    <p>Add, manage, and remove restaurant food items.</p>
+                </div>
+                <span class="section-icon">♨</span>
+            </div>
+
+            <div class="panel">
+
+                <h3>Add New Food</h3>
+
+                <div class="form-row">
+                    <input type="text"
+                           id="foodName"
+                           placeholder="Food name">
+
+                    <input type="number"
+                           id="foodPrice"
+                           placeholder="Price"
+                           min="1">
+
+                    <button onclick="addFood()">+ Add Food</button>
+                </div>
+
+                <h3>Menu Items</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Food Name</th>
+                                <th>Price (EGP)</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="foodList"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TABLE MANAGEMENT -->
+        <section class="content-section" id="tables">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">RESTAURANT OPERATIONS</span>
+                    <h2>Table Management</h2>
+                    <p>Monitor available and occupied restaurant tables.</p>
+                </div>
+                <span class="section-icon">▦</span>
+            </div>
+
+            <div class="panel">
+                <div class="table-legend">
+                    <span><i class="legend-available"></i> Available</span>
+                    <span><i class="legend-occupied"></i> Occupied</span>
+                </div>
+
+                <div class="tables-container" id="tablesContainer"></div>
+            </div>
+
+        </section>
+
+
+        <!-- ORDER MANAGEMENT -->
+        <section class="content-section" id="orders">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">RESTAURANT OPERATIONS</span>
+                    <h2>Order Management</h2>
+                    <p>Create customer orders and monitor their status.</p>
+                </div>
+                <span class="section-icon">🛒</span>
+            </div>
+
+            <div class="panel">
+
+                <h3>Create New Order</h3>
+
+                <div class="form-row">
+
+                    <select id="orderTable">
+                        <option value="">Select Table</option>
+                    </select>
+
+                    <select id="orderFood">
+                        <option value="">Select Food</option>
+                    </select>
+
+                    <input type="number"
+                           id="orderQuantity"
+                           value="1"
+                           min="1"
+                           placeholder="Quantity">
+
+                    <button onclick="addOrder()">+ Create Order</button>
+
+                </div>
+
+                <h3>Restaurant Orders</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Table</th>
+                                <th>Food</th>
+                                <th>Quantity</th>
+                                <th>Total (EGP)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orderList"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BILLING AND PAYMENTS -->
+        <section class="content-section" id="billing">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">FINANCIAL OPERATIONS</span>
+                    <h2>Billing & Payments</h2>
+                    <p>Review order bills and record customer payments.</p>
+                </div>
+                <span class="section-icon">$</span>
+            </div>
+
+            <div class="panel">
+
+                <h3>Customer Bills</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Table</th>
+                                <th>Total (EGP)</th>
+                                <th>Status</th>
+                                <th>Payment</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="billingList"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INVENTORY MANAGEMENT -->
+        <section class="content-section" id="inventory">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">RESTAURANT OPERATIONS</span>
+                    <h2>Inventory Management</h2>
+                    <p>Monitor ingredients and manage available stock.</p>
+                </div>
+                <span class="section-icon">▣</span>
+            </div>
+
+            <div class="panel">
+
+                <h3>Add Inventory Item</h3>
+
+                <div class="form-row">
+
+                    <input type="text"
+                           id="itemName"
+                           placeholder="Ingredient name">
+
+                    <input type="number"
+                           id="itemQuantity"
+                           placeholder="Quantity"
+                           min="0">
+
+                    <button onclick="addInventoryItem()">+ Add Item</button>
+
+                </div>
+
+                <h3>Inventory List</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Ingredient</th>
+                                <th>Quantity</th>
+                                <th>Stock Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="inventoryList"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS AND ANALYTICS -->
+        <section class="content-section" id="reports">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">BUSINESS PERFORMANCE</span>
+                    <h2>Reports & Analytics</h2>
+                    <p>Monitor restaurant performance and business activities.</p>
+                </div>
+                <span class="section-icon">▥</span>
+            </div>
+
+
+            <!-- REPORT STATISTICS -->
+            <div class="report-grid">
+
+                <div class="report-card">
+                    <span>Total Revenue</span>
+                    <h2 id="reportRevenue">0</h2>
+                    <p>EGP from paid orders</p>
+                </div>
+
+                <div class="report-card">
+                    <span>Total Orders</span>
+                    <h2 id="reportOrders">0</h2>
+                    <p>All recorded orders</p>
+                </div>
+
+                <div class="report-card">
+                    <span>Available Tables</span>
+                    <h2 id="reportAvailable">0</h2>
+                    <p>Ready for customers</p>
+                </div>
+
+                <div class="report-card">
+                    <span>Occupied Tables</span>
+                    <h2 id="reportOccupied">0</h2>
+                    <p>Currently in use</p>
+                </div>
+
+                <div class="report-card">
+                    <span>Low Stock Items</span>
+                    <h2 id="reportLowStock">0</h2>
+                    <p>Require attention</p>
+                </div>
+
+            </div>
+
+
+            <!-- BEST SELLING FOOD -->
+            <div class="panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Best-Selling Food</h3>
+                        <p>Food items ranked by quantities ordered.</p>
+                    </div>
+                    <span class="section-icon">★</span>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Food Item</th>
+                                <th>Quantity Sold</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bestSellingList"></tbody>
+                    </table>
+                </div>
+
+                <button class="refresh-button"
+                        onclick="displayReports()">
+                    ↻ Refresh Reports
+                </button>
+
+            </div>
+
+            <div class="report-footer">
+                <span>✦</span>
+                Golden Fork — Business Performance Overview
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="main-footer">
+            <p>© 2026 Golden Fork Restaurant Management System</p>
+            <p>Designed with <span>◆</span> in Black & Gold</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

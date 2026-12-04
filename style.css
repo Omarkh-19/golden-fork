@@ -1,0 +1,871 @@
+
+/* =========================================
+   GOLDEN FORK - RESTAURANT MANAGEMENT SYSTEM
+   PREMIUM BLACK & GOLD DESIGN
+========================================= */
+
+:root {
+    --black: #080808;
+    --background: #101010;
+    --sidebar: #090909;
+    --panel: #181818;
+    --panel-light: #202020;
+    --gold: #d4af37;
+    --gold-light: #f5d778;
+    --gold-dark: #98701c;
+    --white: #ffffff;
+    --text: #dddddd;
+    --muted: #929292;
+    --border: #393126;
+    --green: #39b875;
+    --red: #e05c50;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 255px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background:
+        linear-gradient(180deg, #090909, #11100c);
+    border-right: 1px solid var(--gold-dark);
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.brand {
+    width: 100%;
+    text-align: center;
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #493b20;
+}
+
+.brand-logo {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+.nav-title {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 0 0 15px 10px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    border-radius: 9px;
+    text-decoration: none;
+    color: #c8c8c8;
+    font-size: 13px;
+    border: 1px solid transparent;
+    transition: 0.25s;
+}
+
+.sidebar nav a span {
+    width: 23px;
+    color: var(--gold);
+    font-size: 19px;
+    text-align: center;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: linear-gradient(120deg, #e0b747, #9b741e);
+    color: #111;
+    border-color: var(--gold-light);
+}
+
+.sidebar nav a:hover span,
+.sidebar nav a.active span {
+    color: #111;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 10px 5px;
+    border-top: 1px solid #493b20;
+    color: var(--gold-light);
+    font-size: 12px;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #35c879;
+    border-radius: 50%;
+    margin-right: 9px;
+    box-shadow: 0 0 10px #35c879;
+}
+
+/* =========================================
+   MAIN AREA AND TOP BAR
+========================================= */
+
+.main {
+    margin-left: 255px;
+    width: calc(100% - 255px);
+    padding: 0 30px 25px;
+    min-width: 0;
+}
+
+.topbar {
+    min-height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #30291d;
+    margin-bottom: 25px;
+}
+
+.topbar-label {
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--white);
+}
+
+.admin-avatar {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+    color: #111;
+    border-radius: 50%;
+    font-weight: 800;
+}
+
+.dropdown-arrow {
+    color: var(--gold);
+    font-size: 19px;
+}
+
+/* =========================================
+   DASHBOARD HERO
+========================================= */
+
+.hero {
+    min-height: 190px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 35px;
+    border: 1px solid var(--gold-dark);
+    border-radius: 13px;
+    background:
+        radial-gradient(ellipse at 85% 50%, #4b3515 0%, transparent 35%),
+        linear-gradient(110deg, #211a0d, #111111 65%);
+    margin-bottom: 25px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    color: var(--white);
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 3vw, 38px);
+    margin: 12px 0;
+}
+
+.hero h1 span {
+    color: var(--gold-light);
+}
+
+.hero p {
+    color: #bcbcbc;
+    font-size: 14px;
+}
+
+.gold-line {
+    width: 100px;
+    height: 3px;
+    margin-top: 20px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.hero-decoration {
+    position: absolute;
+    right: 65px;
+    top: 15px;
+    color: rgba(212, 175, 55, 0.12);
+    font-size: 150px;
+}
+
+/* =========================================
+   DASHBOARD STATISTICS
+========================================= */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.card {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 17px;
+    background: linear-gradient(145deg, #24211b, #141414);
+    border: 1px solid #5a4520;
+    border-radius: 12px;
+    border-bottom: 3px solid var(--gold-dark);
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--gold);
+}
+
+.card-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-light);
+    font-size: 25px;
+}
+
+.card-info {
+    min-width: 0;
+}
+
+.card h3 {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.card h2 {
+    color: var(--gold-light);
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+.card p {
+    color: #777;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+/* =========================================
+   DASHBOARD WELCOME PANEL
+========================================= */
+
+.dashboard-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(120deg, #1d1a13, #151515);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.dashboard-panel h2 {
+    color: var(--gold-light);
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 10px;
+}
+
+.dashboard-panel p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.dashboard-symbol {
+    font-size: 45px;
+    color: var(--gold);
+    padding: 0 15px;
+}
+
+/* =========================================
+   CONTENT SECTIONS
+========================================= */
+
+.content-section {
+    scroll-margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.section-label {
+    display: block;
+    color: var(--gold-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.section-heading h2 {
+    color: var(--gold-light);
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 7px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.section-icon {
+    color: var(--gold);
+    font-size: 30px;
+}
+
+.panel {
+    width: 100%;
+    min-width: 0;
+    background: linear-gradient(145deg, #1d1d1d, #131313);
+    border: 1px solid #493a20;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.panel h3 {
+    color: var(--gold-light);
+    font-size: 16px;
+    margin: 8px 0 15px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.panel-heading h3 {
+    margin: 0 0 7px;
+}
+
+.panel-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* =========================================
+   FORMS AND INPUTS
+========================================= */
+
+.form-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input,
+select {
+    min-width: 0;
+    padding: 12px 14px;
+    background: #101010;
+    border: 1px solid #49402f;
+    border-radius: 7px;
+    color: var(--white);
+    font-size: 13px;
+    outline: none;
+    flex: 1;
+    transition: 0.2s;
+}
+
+input::placeholder {
+    color: #777;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.12);
+}
+
+select option {
+    background: #171717;
+    color: white;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+button {
+    background: linear-gradient(135deg, #f2d477, #b88b29);
+    color: #111;
+    border: none;
+    border-radius: 7px;
+    padding: 11px 17px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #ffe58b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212, 175, 55, 0.15);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.refresh-button {
+    margin-top: 20px;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    background: #151515;
+}
+
+thead {
+    background: #2b2416;
+}
+
+th {
+    padding: 14px;
+    text-align: left;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+    border-bottom: 1px solid #5b4824;
+}
+
+td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #302c25;
+    color: #ddd;
+    font-size: 12px;
+}
+
+tbody tr {
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background: #262117;
+}
+
+td button {
+    margin: 2px;
+    padding: 8px 11px;
+    font-size: 11px;
+}
+
+/* =========================================
+   TABLE MANAGEMENT
+========================================= */
+
+.table-legend {
+    display: flex;
+    gap: 22px;
+    margin-bottom: 20px;
+    color: #bbb;
+    font-size: 12px;
+}
+
+.table-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.table-legend i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-available {
+    background: var(--green);
+}
+
+.legend-occupied {
+    background: var(--red);
+}
+
+.tables-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 15px;
+}
+
+.table-card {
+    background: linear-gradient(145deg, #25221b, #151515);
+    border: 1px solid #514020;
+    border-radius: 10px;
+    padding: 20px 12px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.table-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+.table-card h3 {
+    color: var(--gold-light);
+    margin: 0 0 10px;
+}
+
+.table-card p {
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+/* =========================================
+   REPORTS & ANALYTICS
+========================================= */
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 15px;
+    margin: 20px 0 25px;
+}
+
+.report-card {
+    min-width: 0;
+    background: linear-gradient(145deg, #262117, #151515);
+    border: 1px solid #544222;
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    padding: 20px;
+    transition: 0.2s;
+}
+
+.report-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--gold-light);
+}
+
+.report-card span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.report-card h2 {
+    color: var(--gold-light);
+    font-size: 27px;
+    margin: 12px 0 7px;
+    overflow-wrap: anywhere;
+}
+
+.report-card p {
+    color: #858585;
+    font-size: 11px;
+}
+
+.report-footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    padding: 20px;
+}
+
+.report-footer span {
+    color: var(--gold);
+    margin-right: 7px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.main-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-top: 1px solid #393126;
+    padding: 20px 5px 5px;
+    color: #777;
+    font-size: 11px;
+}
+
+.main-footer span {
+    color: var(--gold);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1150px) {
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+}
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 205px;
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .brand-logo {
+        max-width: 175px;
+    }
+
+    .main {
+        margin-left: 205px;
+        width: calc(100% - 205px);
+    }
+
+    .hero {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        padding: 15px;
+    }
+
+    .brand-logo {
+        max-width: 160px;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sidebar nav a {
+        font-size: 11px;
+        padding: 10px 7px;
+        gap: 7px;
+    }
+
+    .sidebar-footer {
+        margin-top: 15px;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 0 14px 20px;
+    }
+
+    .topbar {
+        min-height: 60px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 160px;
+        padding: 20px;
+    }
+
+    .hero-decoration {
+        right: 15px;
+        font-size: 90px;
+    }
+
+    .hero p {
+        max-width: 250px;
+        line-height: 1.5;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-row input,
+    .form-row select,
+    .form-row button {
+        width: 100%;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .dashboard-panel {
+        padding: 18px;
+    }
+
+    .dashboard-symbol {
+        display: none;
+    }
+
+    .main-footer {
+        flex-direction: column;
+    }
+}
+
+.brand-logo {
+    text-align: center;
+    padding: 15px 5px;
+    margin-bottom: 20px;
+}
+
+.logo-icon {
+    color: #d4af37;
+    font-size: 55px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.logo-name {
+    color: #d4af37;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo-subtitle {
+    color: #ffffff;
+    font-size: 10px;
+    letter-spacing: 5px;
+    margin-top: 5px;
+}
+
+
+/* GOLDEN FORK LOGO */
+
+.brand-logo {
+    text-align: center;
+    padding: 20px 5px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.golden-emblem {
+    display: block;
+    width: 115px;
+    height: 115px;
+    margin: 0 auto 12px;
+    filter: drop-shadow(0 0 7px rgba(212, 175, 55, 0.2));
+}
+
+.logo-name {
+    color: #D4AF37;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.logo-subtitle {
+    color: #B9A66B;
+    font-size: 9px;
+    letter-spacing: 4px;
+    margin-top: 8px;
+}
+
+.logo-line {
+    width: 55px;
+    height: 2px;
+    background: #D4AF37;
+    margin: 15px auto;
+}
